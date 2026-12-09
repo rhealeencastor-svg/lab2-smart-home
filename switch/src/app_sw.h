@@ -4,7 +4,7 @@
 
 #include <stdbool.h>
 
-#define RELAY_PIN 4
+#define RELAY_PIN 25
 
 void init_hw(void);
 void switch_set(bool);

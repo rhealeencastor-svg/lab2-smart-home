@@ -170,7 +170,7 @@ static inline esp_err_t get_channel_data(tsl2561_t *dev, uint16_t *channel0, uin
 
     I2C_DEV_CHECK(&dev->i2c_dev, disable(dev));
     I2C_DEV_GIVE_MUTEX(&dev->i2c_dev);
-    ESP_LOGD(TAG, "integration time: %d ms channel0: 0x%x channel1: 0x%x", sleep_ms, *channel0, *channel1);
+    ESP_LOGI(TAG, "Raw light: CH0=%u CH1=%u (wait %d ms)", *channel0, *channel1, sleep_ms);
 
     return ESP_OK;
 }
@@ -224,6 +224,7 @@ esp_err_t tsl2561_init(tsl2561_t *dev)
     // Fetch the package type
     uint8_t part_reg;
     I2C_DEV_CHECK(&dev->i2c_dev, read_register(dev, TSL2561_REG_PART_ID, &part_reg));
+    ESP_LOGI(TAG, "Chip ID: 0x%02X", part_reg);
     dev->package_type = part_reg >> 6;
 
     // Fetch the gain and integration time

@@ -5,7 +5,7 @@
 #include "tsl2561.h"
 
 #define LIGHT_THRESHOLD 30
-#define LIGHT_SDA 21
+#define LIGHT_SDA 23
 #define LIGHT_SCL 22
 #define LIGHT_ADDR TSL2561_I2C_ADDR_FLOAT
 
