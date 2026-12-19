@@ -142,11 +142,13 @@ void init_ble(app_ble_cb_t callbacks)
     appble_attn_cbs_t attn_cbs = {cbs.attn_on, cbs.attn_off};
     appble_set_attn_cbs(attn_cbs);
 
-    if (nvs_flash_init() == ESP_ERR_NVS_NO_FREE_PAGES)
+    esp_err_t err = nvs_flash_init();
+    if (err == ESP_ERR_NVS_NO_FREE_PAGES)
     {
         ESP_ERROR_CHECK(nvs_flash_erase());
-        ESP_ERROR_CHECK(nvs_flash_init());
+        err = nvs_flash_init();
     }
+    ESP_ERROR_CHECK(err);
 
     if (appble_bt_init() != ESP_OK)
     {

@@ -1,7 +1,8 @@
 
 #include <stdio.h>
 #include <string.h>
-
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "esp_log.h"
 #include "app_ble.h"
 #include "app_ip.h"
@@ -21,18 +22,12 @@ void wifi_failed(void)
     ESP_LOGE(TAG, "wifi failed");
 }
 
-static void attn_on(void)
-{
-    appled_set(true);
-}
-static void attn_off(void)
-{
-    appled_set(false);
-}
-
 void app_main(void)
 {
     appled_init();
+    appled_set(true);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    appled_set(false);
     appweb_init(appble_set_switch);
 
     connect_wifi_params_t p = {
@@ -41,6 +36,6 @@ void app_main(void)
     };
     appip_connect_wifi(p);
 
-    appble_attn_cbs_t cbs = {attn_on, attn_off};
+    appble_attn_cbs_t cbs = {appled_attention_on, appled_attention_off};
     init_ble(cbs);
 }

@@ -99,9 +99,12 @@ static void generic_server_cb(esp_ble_mesh_generic_server_cb_event_t event,
 
 static esp_err_t send_lab_default(esp_ble_mesh_model_t *model, uint8_t onoff)
 {
+    if (model->keys[0] == ESP_BLE_MESH_KEY_UNUSED)
+        return ESP_ERR_INVALID_STATE;
+
     esp_ble_mesh_msg_ctx_t ctx = {
         .net_idx = ESP_BLE_MESH_KEY_PRIMARY,
-        .app_idx = 0,
+        .app_idx = model->keys[0],
         .addr = ESP_BLE_MESH_ADDR_ALL_NODES,
         .send_ttl = ESP_BLE_MESH_TTL_DEFAULT,
     };
@@ -174,11 +177,13 @@ static void status_send_cb(esp_ble_mesh_model_cb_event_t event, esp_ble_mesh_mod
 void init_ble(appble_attn_cbs_t cbs)
 {
     appble_set_attn_cbs(cbs);
-    if (nvs_flash_init() == ESP_ERR_NVS_NO_FREE_PAGES)
+    esp_err_t err = nvs_flash_init();
+    if (err == ESP_ERR_NVS_NO_FREE_PAGES)
     {
         ESP_ERROR_CHECK(nvs_flash_erase());
-        ESP_ERROR_CHECK(nvs_flash_init());
+        err = nvs_flash_init();
     }
+    ESP_ERROR_CHECK(err);
 
     if (appble_bt_init() != ESP_OK)
     {

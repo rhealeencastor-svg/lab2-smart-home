@@ -10,5 +10,7 @@
 
 void appled_init(void);
 void appled_set(bool);
+void appled_attention_on(void);
+void appled_attention_off(void);
 
 #endif

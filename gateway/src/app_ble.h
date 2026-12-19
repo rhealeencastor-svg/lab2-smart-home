@@ -8,6 +8,6 @@
 
 
 void init_ble(appble_attn_cbs_t);
-void appble_set_switch(bool);
+bool appble_set_switch(bool);
 
 #endif

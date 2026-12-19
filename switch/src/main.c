@@ -9,15 +9,6 @@
 
 #define TAG "switch"
 
-static void attn_on(void)
-{
-    appled_set(true);
-}
-static void attn_off(void)
-{
-    appled_set(false);
-}
-
 void app_main(void)
 {
     init_hw();
@@ -26,8 +17,8 @@ void app_main(void)
     app_ble_cb_t cbs = {
         .sw_set = switch_set,
         .sw_get = switch_get,
-        .attn_on = attn_on,
-        .attn_off = attn_off,
+        .attn_on = appled_attention_on,
+        .attn_off = appled_attention_off,
     };
     init_ble(cbs);
 }

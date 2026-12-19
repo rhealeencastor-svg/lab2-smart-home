@@ -4,7 +4,7 @@
 
 #include <stdbool.h>
 
-typedef void (*set_switch_f)(bool);
+typedef bool (*set_switch_f)(bool);
 
 void appweb_init(set_switch_f);
 void appweb_start_server(void);

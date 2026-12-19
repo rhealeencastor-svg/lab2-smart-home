@@ -50,6 +50,9 @@ static void handle_wifi_connection(void *arg, esp_event_base_t event_base,
     }
     else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
     {
+        retry_cnt = 0;
+        const ip_event_got_ip_t *event = event_data;
+        ESP_LOGI(TAG, "Gateway page http://" IPSTR "/", IP2STR(&event->ip_info.ip));
         if (m_params.on_connected)
         {
             m_params.on_connected();
@@ -61,11 +64,14 @@ void appip_connect_wifi(connect_wifi_params_t p)
 {
     m_params = p;
 
-    if (nvs_flash_init() != ESP_OK)
+    esp_err_t err = nvs_flash_init();
+    // Keep existing mesh keys on version mismatches and unrelated storage errors.
+    if (err == ESP_ERR_NVS_NO_FREE_PAGES)
     {
-        nvs_flash_erase();
-        nvs_flash_init();
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        err = nvs_flash_init();
     }
+    ESP_ERROR_CHECK(err);
 
     esp_event_loop_create_default();
     esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &handle_wifi_connection, NULL);

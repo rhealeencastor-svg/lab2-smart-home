@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "name": "1 - Gateway (ESP32-S3)", "path": "gateway" },
+    { "name": "2 - Light sensor (WROOM)", "path": "light_sensor" },
+    { "name": "3 - Switch (WROOM)", "path": "switch" },
+    { "name": "Shared drivers", "path": "shared" }
+  ],
+  "settings": {
+    "git.openRepositoryInParentFolders": "always",
+    "C_Cpp.default.configurationProvider": "platformio.platformio-ide"
+  },
+  "extensions": {
+    "recommendations": ["platformio.platformio-ide", "ms-vscode.cpptools"]
+  }
+}

@@ -65,30 +65,37 @@ static esp_ble_mesh_prov_t provision = {
     .output_actions = 0,
 };
 
-void appble_set_switch(bool onoff)
+bool appble_set_switch(bool onoff)
 {
+    // The HTTP server submits one new transaction per form submission.
+    static uint8_t next_tid;
+    if (!onoff_client.model || !esp_ble_mesh_node_is_provisioned() ||
+        onoff_client.model->keys[0] == ESP_BLE_MESH_KEY_UNUSED)
+    {
+        ESP_LOGW(TAG, "Provision the gateway and bind the OnOff Client AppKey");
+        return false;
+    }
+
     esp_ble_mesh_generic_client_set_state_t set = {0};
     esp_ble_mesh_client_common_param_t common = {0};
 
     common.opcode = ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET_UNACK;
     common.model = onoff_client.model;
     common.ctx.net_idx = ESP_BLE_MESH_KEY_PRIMARY;
-    common.ctx.app_idx = 0;
-    common.ctx.addr = 0xFFFF;
+    common.ctx.app_idx = onoff_client.model->keys[0];
+    common.ctx.addr = ESP_BLE_MESH_ADDR_ALL_NODES;
     common.ctx.send_ttl = 3;
-    common.ctx.send_rel = false;
-    common.msg_timeout = 0;
-    common.msg_role = ROLE_NODE;
 
     set.onoff_set.op_en = false;
     set.onoff_set.onoff = onoff;
-    set.onoff_set.tid = 0;
+    set.onoff_set.tid = next_tid++;
 
     if (esp_ble_mesh_generic_client_set_state(&common, &set) != ESP_OK)
     {
         ESP_LOGE(TAG, "appble_set_switch failed");
-        return;
+        return false;
     }
+    return true;
 }
 
 static void generic_client_cb(esp_ble_mesh_generic_client_cb_event_t event,
