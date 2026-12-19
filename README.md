@@ -1,6 +1,8 @@
 # Lab 2 Smart Home
 
-Three ESP32 boards form a BLE Mesh network. The sensor node measures light for the relay automation and logs temperature and humidity. The Wi-Fi gateway serves an ON/OFF page.
+Three ESP32 boards form a BLE Mesh network.
+The sensor node measures light for the relay automation and logs temperature and humidity.
+The Wi-Fi gateway serves an ON/OFF page.
 
 ## How the three boards work
 
