@@ -1,4 +1,3 @@
-
 #include "app_ip.h"
 
 #if __has_include("wifi_config.h")
@@ -17,12 +16,10 @@
 #include "lwip/err.h"
 #include "lwip/sys.h"
 
-
 #define TAG "app.ip"
 #define MAX_RETRY 10
 static int retry_cnt = 0;
 static connect_wifi_params_t m_params;
-
 
 static void handle_wifi_connection(void *arg, esp_event_base_t event_base,
                                    int32_t event_id, void *event_data)
