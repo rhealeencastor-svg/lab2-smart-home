@@ -1,9 +1,12 @@
 .pio/
 .vscode/
 .DS_Store
+
 __pycache__/
 *.pyc
+
 sdkconfig.az-delivery-devkit-v4
 sdkconfig.esp32-s3-devkitc-1
 sdkconfig.old
+
 gateway/include/wifi_config.h
