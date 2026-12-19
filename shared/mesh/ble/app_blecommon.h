@@ -15,7 +15,6 @@
 #include "esp_ble_mesh_config_model_api.h"
 #include "esp_ble_mesh_health_model_api.h"
 
-
 void appble_get_dev_uuid(uint8_t *dev_uuid);
 
 esp_err_t appble_bt_init(void);

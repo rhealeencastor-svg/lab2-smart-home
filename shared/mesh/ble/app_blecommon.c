@@ -1,4 +1,3 @@
-
 #include "app_blecommon.h"
 
 #include <stdio.h>
