@@ -1,4 +1,3 @@
-
 #ifndef app_sw_h_
 #define app_sw_h_
 

@@ -1,4 +1,3 @@
-
 #include "app_ble.h"
 
 #include "esp_log.h"
@@ -42,7 +41,6 @@ static esp_ble_mesh_gen_onoff_srv_t onoff_server_0 = {
 
 ESP_BLE_MESH_MODEL_PUB_DEFINE(onoff_cli_pub, 2 + 1, ROLE_NODE);
 
-
 static uint8_t test_ids[] = {0, 1, 2};
 ESP_BLE_MESH_MODEL_PUB_DEFINE(health_pub_0, 10, ROLE_NODE);
 static esp_ble_mesh_health_srv_t health_server = {
@@ -52,7 +50,6 @@ static esp_ble_mesh_health_srv_t health_server = {
         .company_id = CID_ESP,
     },
 };
-
 
 static esp_ble_mesh_model_t root_models[] = {
     ESP_BLE_MESH_MODEL_CFG_SRV(&config_server),
