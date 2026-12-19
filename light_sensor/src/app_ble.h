@@ -1,4 +1,3 @@
-
 #ifndef app_ble_h_
 #define app_ble_h_
 

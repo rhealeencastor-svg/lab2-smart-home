@@ -1,4 +1,3 @@
-
 #include "app_sensor.h"
 #include "bme280/bme280.h"
 
@@ -8,7 +7,6 @@
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_rom_sys.h"
-
 
 bool light_level_low;
 static light_changed_f light_changed_cb;

@@ -1,4 +1,3 @@
-
 #ifndef app_sensor_h_
 #define app_sensor_h_
 
@@ -8,7 +7,6 @@
 #define LIGHT_SDA 23
 #define LIGHT_SCL 22
 #define LIGHT_ADDR TSL2561_I2C_ADDR_FLOAT
-
 
 typedef void (*light_changed_f)(bool);
 void init_hw(light_changed_f);
